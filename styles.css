@@ -21,3 +21,11 @@
   .hero h1{font-size:clamp(38px,11vw,56px)}
   .editorial h2{font-size:clamp(32px,9vw,46px)}
 }
+/* Кнопки: лаймовый цвет вместо чёрного */
+.button-dark{
+  background:#c8f000;
+  color:var(--black);
+}
+.button-dark:hover{
+  background:#b3d600;
+}
