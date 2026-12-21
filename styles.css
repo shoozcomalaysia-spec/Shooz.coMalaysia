@@ -29,3 +29,13 @@
 .button-dark:hover{
   background:#b3d600;
 }
+/* «Find your fit.» заглавными буквами */
+.section-top h2{
+  text-transform:uppercase;
+  font-size:clamp(34px,4.2vw,56px);
+  letter-spacing:-.05em;
+}
+
+@media(max-width:620px){
+  .section-top h2{font-size:clamp(32px,9vw,46px)}
+}
