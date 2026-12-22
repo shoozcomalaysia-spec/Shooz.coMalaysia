@@ -58,3 +58,25 @@
 .hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80}
 .hs-dots button.on{background:#fff}
 @media(max-width:620px){.hs-ctrl{right:12px;bottom:12px}.hs-ctrl button{width:36px;height:36px}.hs-copy{bottom:16%}}
+
+/* Слайдер на телефоне: фото целиком сверху, текст под ним */
+@media(max-width:620px){
+  .hs{height:calc(75vw + 270px)}
+  .hs-media{height:75vw;object-fit:contain;background:#171715}
+  .hs-shade{display:none}
+  .hs-copy{left:0;top:75vw;bottom:auto;transform:none;width:100%;padding:22px 20px 0;align-items:flex-start;text-align:left}
+  .hs-copy h1,.hs-copy h2{font-size:clamp(30px,9vw,44px)}
+  .hs-copy p{font-size:14px}
+  .hs-ctrl{right:12px;bottom:14px}
+  .hs-dots{left:20px;transform:none;bottom:28px}
+}
+
+/* Телефон: вертикальные фото 4:5, текст поверх, как у Nike */
+@media(max-width:620px){
+  .hs{height:125vw}
+  .hs-media{height:100%;object-fit:cover;background:#171715}
+  .hs-shade{display:block;background:linear-gradient(180deg,transparent 45%,#171715cc)}
+  .hs-copy{left:0;top:auto;bottom:74px;transform:none;width:100%;padding:0 20px;align-items:flex-start;text-align:left}
+  .hs-dots{left:20px;transform:none;bottom:30px}
+  .hs-ctrl{right:12px;bottom:16px}
+}
