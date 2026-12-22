@@ -1,0 +1,26 @@
+.pv-backdrop{position:fixed;inset:0;background:#17171599;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.pv-backdrop.open{opacity:1;visibility:visible}
+.pv-card{position:relative;background:var(--paper);width:min(1100px,100%);max-height:94vh;overflow:auto}
+.pv-x{position:absolute;top:12px;right:16px;z-index:2}
+.pv-top{display:grid;grid-template-columns:1.4fr 1fr}
+.pv-main{background:#ebeced;aspect-ratio:1/1;display:grid;place-items:center}
+.pv-main img{width:100%;height:100%;object-fit:contain}
+.pv-thumbs,.pv-colors,.pv-sizes{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pv-thumbs{padding:8px;background:#fff}
+.pv-thumbs button,.pv-colors button{flex:0 0 74px;height:74px;padding:0;border:0;border-bottom:3px solid transparent;background:#ebeced;scroll-snap-align:start}
+.pv-thumbs button.on,.pv-colors button.on{border-color:var(--black)}
+.pv-thumbs img,.pv-colors img{width:100%;height:100%;object-fit:contain;display:block}
+.pv-info{padding:34px 30px;display:flex;flex-direction:column;gap:12px}
+.pv-info h2{font:800 32px/1.05 var(--display);letter-spacing:-.04em;margin:0;text-transform:uppercase}
+.pv-info h4{margin:10px 0 0;font-size:12px}
+.pv-info p{font-size:13px;line-height:1.7;color:#68645e;margin:0}
+.pv-badge{align-self:flex-start;background:#e9e7df;padding:6px 9px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.pv-price{font-size:18px}
+.pv-sizes button{min-width:52px;padding:11px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700}
+.pv-sizes button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.pv-video{background:#000}
+.pv-video video,.pv-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.pv-spin-wrap{padding:26px;text-align:center;background:#ebeced}
+.pv-spin{position:relative;width:min(560px,100%);aspect-ratio:1/1;margin:14px auto 0;cursor:grab;touch-action:pan-y;user-select:none}
+.pv-spin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media(max-width:760px){.pv-top{grid-template-columns:1fr}.pv-info{padding:22px 18px}}
