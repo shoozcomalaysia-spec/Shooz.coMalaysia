@@ -39,3 +39,4 @@
 @media(max-width:620px){
   .section-top h2{font-size:clamp(32px,9vw,46px)}
 }
+.product-card{cursor:pointer}
