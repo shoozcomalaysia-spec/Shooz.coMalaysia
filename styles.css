@@ -40,3 +40,21 @@
   .section-top h2{font-size:clamp(32px,9vw,46px)}
 }
 .product-card{cursor:pointer}
+
+/* Слайдер на главном экране */
+.hs{position:relative;height:clamp(460px,80vh,760px);overflow:hidden;background:#171715;color:#fff}
+.hs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.hs-slide.on{opacity:1;visibility:visible}
+.hs-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#171715aa)}
+.hs-copy{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(900px,90%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hs-copy h1,.hs-copy h2{font:800 clamp(38px,7vw,96px)/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:0;color:#fff}
+.hs-copy p{font-size:clamp(13px,1.4vw,17px);margin:0;max-width:620px}
+.hs-btn{background:#fff;color:var(--black);text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:700;font-size:14px}
+.hs-btn.lime{background:#c8f000}
+.hs-ctrl{position:absolute;right:24px;bottom:20px;display:flex;gap:10px;z-index:3}
+.hs-ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd9;color:var(--black);font-size:18px}
+.hs-dots{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.hs-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80}
+.hs-dots button.on{background:#fff}
+@media(max-width:620px){.hs-ctrl{right:12px;bottom:12px}.hs-ctrl button{width:36px;height:36px}.hs-copy{bottom:16%}}
