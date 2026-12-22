@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">  <link rel="stylesheet" href="product-view.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product-view.css">
   <link rel="icon" href="favicon.png">
 </head>
 <body>
@@ -21,14 +22,14 @@
   </header>
   <main id="home">
     <section class="hs" aria-label="Featured">
-  <div class="hs-slide on"><img class="hs-media" src="hero.png" alt=""><div class="hs-shade"></div><div class="hs-copy"><h1 id="hero-title">Made to move.<br>Ready for you.</h1><p>Find the pair that fits your pace.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-  <div class="hs-slide"><img class="hs-media" src="slide-2.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>New season</h2><p>Fresh pairs for every day.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-  <div class="hs-slide"><img class="hs-media" src="slide-3.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>Find your fit</h2><p>Comfort that keeps up with you.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-  <div class="hs-slide"><video class="hs-media" src="hero-video.mp4" muted playsinline preload="metadata"></video><div class="hs-shade"></div><div class="hs-copy"><h2>Good days start at your feet</h2><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-  <div class="hs-dots"></div>
-  <div class="hs-ctrl"><button class="hs-prev" type="button" aria-label="Previous">‹</button><button class="hs-pause" type="button" aria-label="Pause">❚❚</button><button class="hs-next" type="button" aria-label="Next">›</button></div>
-</section>
-    
+      <div class="hs-slide on"><img class="hs-media" src="hero.png" alt=""><div class="hs-shade"></div><div class="hs-copy"><h1 id="hero-title">Made to move.<br>Ready for you.</h1><p>Find the pair that fits your pace.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><img class="hs-media" src="slide-2.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>New season</h2><p>Fresh pairs for every day.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><img class="hs-media" src="slide-3.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>Find your fit</h2><p>Comfort that keeps up with you.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><video class="hs-media" src="hero-video.mp4" muted playsinline preload="metadata"></video><div class="hs-shade"></div><div class="hs-copy"><h2>Good days start at your feet</h2><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-dots"></div>
+      <div class="hs-ctrl"><button class="hs-prev" type="button" aria-label="Previous">‹</button><button class="hs-pause" type="button" aria-label="Pause">❚❚</button><button class="hs-next" type="button" aria-label="Next">›</button></div>
+    </section>
+    <section class="ticker" aria-label="Shop highlights"><div>GOOD SHOES. GOOD DAYS. <span>✳</span> FIND YOUR EVERYDAY PAIR. <span>✳</span> MADE FOR THE WAY YOU MOVE. <span>✳</span> GOOD SHOES. GOOD DAYS. <span>✳</span></div></section>
     <section class="shop-section" id="shop"><div class="section-top" id="new"><div><span class="kicker">CURATED FOR YOUR EVERYDAY</span><h2>Find your fit.</h2></div><p>Thoughtful picks. Your kind of comfort.<br>Choose a pair and make it yours.</p></div><div class="shop-toolbar"><div class="filters" id="category-filters" aria-label="Filter by category"><button class="filter-chip active" data-category="All" type="button">All shoes</button><button class="filter-chip" data-category="Lifestyle" type="button">Lifestyle</button><button class="filter-chip" data-category="Running" type="button">Running</button><button class="filter-chip" data-category="Training" type="button">Training</button></div><label class="sort-label">SORT <select id="sort-products" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div><div class="product-grid" id="product-grid"><div class="loading-card">A fresh collection is on its way…</div></div></section>
     <section class="editorial" id="story"><div class="editorial-photo" role="img" aria-label="Shoes ready for the next adventure"></div><div class="editorial-copy"><span class="kicker">A LITTLE MORE YOU</span><h2>Good days<br>start at your feet.</h2><p>We believe the right pair can change how a day feels. Shooz.coMalaysia brings together versatile footwear for the places you go and the things you do.</p><a class="text-link" href="#shop">FIND YOUR NEXT PAIR <span>↗</span></a></div></section>
     <section class="service-row"><div><span class="service-icon">01</span><strong>Made easy</strong><p>Choose your size and send your order directly to our team.</p></div><div><span class="service-icon">02</span><strong>Here to help</strong><p>Questions about sizing, stock or delivery? We’re one WhatsApp away.</p></div><div><span class="service-icon">03</span><strong>Pay with confidence</strong><p>Ask us about card or QR payment options when we confirm your order.</p></div></section>
@@ -37,11 +38,45 @@
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><div><span class="kicker">YOUR PICKS</span><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-button" data-close-drawer type="button" aria-label="Close bag">×</button></div><div class="bag-items" id="bag-items"></div><div class="bag-bottom"><div class="bag-total"><span>Subtotal</span><strong id="bag-total">RM 0.00</strong></div><p>Delivery details and final amount will be confirmed by our team.</p><button class="button button-dark full-button" id="checkout-open" type="button">CONTINUE TO ORDER <span>→</span></button></div></aside>
-  <div class="modal-backdrop" id="checkout-modal"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div class="modal-head"><div><span class="kicker">ALMOST YOURS</span><h2 id="checkout-title">Send your order.</h2></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div><p class="modal-intro">Share your details and we’ll confirm stock, delivery in Selangor and payment options with you.</p><form id="checkout-form" class="form-grid"><label>Full name<input name="customer_name" required maxlength="100" autocomplete="name"></label><label>WhatsApp / phone<input name="phone" required maxlength="30" autocomplete="tel"></label><label class="wide">Delivery address in Malaysia<textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea></label><label class="wide">Preferred payment<select name="payment_method"><option>Visa / card (confirm with shop)</option><option>QR payment (request QR from shop)</option><option>Discuss with the shop</option></select></label><p class="form-disclaimer wide">This is an order request, not a payment page. Never enter card numbers or security codes here. Payment details will be confirmed securely with the shop.</p><button class="button button-dark full-button wide" type="submit">PLACE ORDER REQUEST <span>↗</span></button></form></section></div>
+  <div class="modal-backdrop" id="checkout-modal"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div class="modal-head"><div><span class="kicker">ALMOST YOURS</span><h2 id="checkout-title">Send your order.</h2></div><button class="close-button" data-close-modal type="button" aria-label="Close">×</button></div><p class="modal-intro">Share your details and we’ll confirm stock, delivery in Malaysia and payment options with you.</p><form id="checkout-form" class="form-grid"><label>Full name<input name="customer_name" required maxlength="100" autocomplete="name"></label><label>WhatsApp / phone<input name="phone" required maxlength="30" autocomplete="tel"></label><label class="wide">Delivery address in Malaysia<textarea name="address" required rows="3" maxlength="500" autocomplete="street-address"></textarea></label><label class="wide">Preferred payment<select name="payment_method"><option>Visa / card (confirm with shop)</option><option>QR payment (request QR from shop)</option><option>Discuss with the shop</option></select></label><p class="form-disclaimer wide">This is an order request, not a payment page. Never enter card numbers or security codes here. Payment details will be confirmed securely with the shop.</p><button class="button button-dark full-button wide" type="submit">PLACE ORDER REQUEST <span>↗</span></button></form></section></div>
   <div class="modal-backdrop" id="admin-modal"><section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title"><div class="modal-head"><div><span class="kicker">SHOOZ STORE MANAGEMENT</span><h2 id="admin-title">Admin studio</h2></div><button class="close-button" data-close-admin type="button" aria-label="Close admin">×</button></div><div id="admin-content"><div class="login-card"><p>Sign in with the administrator account configured for this store.</p><form id="login-form" class="admin-login-form"><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="button button-dark full-button" type="submit">SIGN IN <span>→</span></button></form><p class="form-disclaimer">Admin access must be enabled in the Supabase setup. Store data is shared online only after setup is complete.</p></div></div></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-   <script src="product-view.js"></script> <script src="app.js"></script>
+  <script src="product-view.js"></script>
+  <script src="app.js"></script>
+  <script>
+  (()=>{
+    const root=document.querySelector('.hs');if(!root)return;
+    const slides=[...root.querySelectorAll('.hs-slide')],dots=root.querySelector('.hs-dots');
+    const DELAY=5000;
+    let i=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    dots.innerHTML=slides.map((_,k)=>`<button type="button" aria-label="Slide ${k+1}"></button>`).join('');
+    const dotBtns=[...dots.children],pauseBtn=root.querySelector('.hs-pause');
+    dotBtns.forEach((d,k)=>d.onclick=()=>go(k));
+    function schedule(){
+      clearTimeout(timer);if(paused)return;
+      const v=slides[i].querySelector('video');
+      if(v){v.currentTime=0;v.play().catch(()=>{});timer=setTimeout(()=>go(i+1),20000)}
+      else timer=setTimeout(()=>go(i+1),DELAY);
+    }
+    function go(n){
+      slides[i].querySelectorAll('video').forEach(v=>v.pause());
+      i=(n+slides.length)%slides.length;
+      slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+      dotBtns.forEach((d,k)=>d.classList.toggle('on',k===i));
+      schedule();
+    }
+    slides.forEach(s=>{const v=s.querySelector('video');if(!v)return;
+      v.addEventListener('ended',()=>{if(slides[i]===s&&!paused)go(i+1)});
+      v.addEventListener('error',()=>{if(slides[i]===s&&!paused)go(i+1)});});
+    root.querySelector('.hs-prev').onclick=()=>go(i-1);
+    root.querySelector('.hs-next').onclick=()=>go(i+1);
+    pauseBtn.onclick=()=>{paused=!paused;pauseBtn.textContent=paused?'▶':'❚❚';
+      if(paused){clearTimeout(timer);slides[i].querySelectorAll('video').forEach(v=>v.pause())}else schedule()};
+    if(paused)pauseBtn.textContent='▶';
+    go(0);
+  })();
+  </script>
 </body>
 </html>
