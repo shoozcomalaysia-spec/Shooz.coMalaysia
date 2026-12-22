@@ -22,10 +22,10 @@
   </header>
   <main id="home">
     <section class="hs" aria-label="Featured">
-      <div class="hs-slide on"><img class="hs-media" src="hero.png" alt=""><div class="hs-shade"></div><div class="hs-copy"><h1 id="hero-title">Made to move.<br>Ready for you.</h1><p>Find the pair that fits your pace.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-      <div class="hs-slide"><img class="hs-media" src="slide-2.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>New season</h2><p>Fresh pairs for every day.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-      <div class="hs-slide"><img class="hs-media" src="slide-3.jpg" alt=""><div class="hs-shade"></div><div class="hs-copy"><h2>Find your fit</h2><p>Comfort that keeps up with you.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
-      <div class="hs-slide"><video class="hs-media" src="hero-video.mp4" muted playsinline preload="metadata"></video><div class="hs-shade"></div><div class="hs-copy"><h2>Good days start at your feet</h2><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide on"><picture><source media="(max-width:620px)" srcset="hero-m.jpg"><img class="hs-media" src="hero.png" alt=""></picture><div class="hs-shade"></div><div class="hs-copy"><h1 id="hero-title">Made to move.<br>Ready for you.</h1><p>Find the pair that fits your pace.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><picture><source media="(max-width:620px)" srcset="slide-2-m.jpg"><img class="hs-media" src="slide-2.jpg" alt=""></picture><div class="hs-shade"></div><div class="hs-copy"><h2>New season</h2><p>Fresh pairs for every day.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><picture><source media="(max-width:620px)" srcset="slide-3-m.jpg"><img class="hs-media" src="slide-3.jpg" alt=""></picture><div class="hs-shade"></div><div class="hs-copy"><h2>Find your fit</h2><p>Comfort that keeps up with you.</p><a class="hs-btn lime" href="#shop">Shop</a></div></div>
+      <div class="hs-slide"><video class="hs-media" src="hero-video.mp4" data-mobile="hero-video-m.mp4" muted playsinline preload="metadata"></video><div class="hs-shade"></div><div class="hs-copy"><h2>Good days start at your feet</h2><a class="hs-btn lime" href="#shop">Shop</a></div></div>
       <div class="hs-dots"></div>
       <div class="hs-ctrl"><button class="hs-prev" type="button" aria-label="Previous">‹</button><button class="hs-pause" type="button" aria-label="Pause">❚❚</button><button class="hs-next" type="button" aria-label="Next">›</button></div>
     </section>
@@ -75,6 +75,7 @@
     pauseBtn.onclick=()=>{paused=!paused;pauseBtn.textContent=paused?'▶':'❚❚';
       if(paused){clearTimeout(timer);slides[i].querySelectorAll('video').forEach(v=>v.pause())}else schedule()};
     if(paused)pauseBtn.textContent='▶';
+    if(matchMedia('(max-width:620px)').matches)slides.forEach(s=>{const v=s.querySelector('video[data-mobile]');if(v){v.src=v.dataset.mobile;v.load();}});
     go(0);
   })();
   </script>
