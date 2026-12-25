@@ -23,7 +23,7 @@ function ensure(){
     if(e.key==='Escape')close();
   });
 }
-function close(){if(root){root.classList.remove('open');root.querySelectorAll('video').forEach(v=>v.pause());}}
+function close(){if(root){root.classList.remove('open');root.querySelectorAll('video').forEach(v=>v.pause());try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 function video(url){
   const yt=String(url).match(/(?:youtu\.be\/|v=)([\w-]{11})/);
   return yt?`<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe>`
@@ -57,6 +57,8 @@ function scrub(box){
 }
 window.openProductView=function(p){
   ensure();
+  try{history.replaceState(null,'','#product-'+encodeURIComponent(p.id))}catch(e){}
+  const oos=Array.isArray(p.out_of_stock)?p.out_of_stock:[];
   const colors=(Array.isArray(p.colors)&&p.colors.length)?p.colors:[{name:'',images:[p.image_url||p.image].filter(Boolean)}];
   const sizes=Array.isArray(p.sizes)?p.sizes:String(p.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
   const frames=Array.isArray(p.spin_images)?p.spin_images:[];
@@ -64,7 +66,7 @@ window.openProductView=function(p){
   const card=root.querySelector('.pv-card');
   function render(){
     const c=colors[ci],imgs=(c.images||[]).slice(0,6);
-    const photos=imgs.length?imgs.map((u,i)=>`<div class="pv-photo" data-i="${i}"><img src="${esc(u)}" alt="${esc(p.name)}" draggable="false"></div>`).join(''):'<div class="pv-photo"><div class="product-placeholder">👟</div></div>';
+    const photos=imgs.length?imgs.map((u,i)=>`<div class="pv-photo" data-i="${i}"><img src="${esc(u)}" alt="${esc(p.name)}" draggable="false" loading="${i?'lazy':'eager'}" decoding="async"></div>`).join(''):'<div class="pv-photo"><div class="product-placeholder">👟</div></div>';
     const spinCell=c.spin_video?`<div class="pv-cell pv-spinvideo"><video src="${esc(c.spin_video)}" muted loop playsinline autoplay preload="auto"></video></div>`:'';
     const linkCell=p.video_url?`<div class="pv-cell pv-linkvideo">${video(p.video_url)}</div>`:'';
     const right=(spinCell||linkCell)?`<div class="pv-right">${spinCell}${linkCell}</div>`:'';
@@ -77,12 +79,20 @@ window.openProductView=function(p){
       <strong class="pv-price">RM ${Number(p.price||0).toFixed(2)}</strong>
       <p>${esc(p.description)}</p>
       ${colors.length>1?`<h4>Colours${c.name?': '+esc(c.name):''}</h4><div class="pv-colors">${colors.map((x,k)=>`<button type="button" data-color="${k}" class="${k===ci?'on':''}" aria-label="${esc(x.name)}"><img src="${esc((x.images||[])[0]||'')}" alt="${esc(x.name)}"></button>`).join('')}</div>`:''}
-      ${sizes.length?`<h4>Sizes</h4><div class="pv-sizes">${sizes.map(s=>`<button type="button" data-size="${esc(s)}" class="${s===size?'on':''}">${esc(s)}</button>`).join('')}</div>`:''}
+      ${sizes.length?`<h4>Sizes</h4><div class="pv-sizes">${sizes.map(s=>`<button type="button" data-size="${esc(s)}" class="${s===size?'on':''}${oos.includes(s)?' out':''}"${oos.includes(s)?' disabled':''}>${esc(s)}</button>`).join('')}</div>`:''}
       <button class="button button-dark full-button" data-add type="button">ADD TO BAG <span>+</span></button>
+      <button class="pv-share" data-share type="button">COPY LINK</button>
     </div></div>
     ${frames.length>1?`<section class="pv-spin-wrap"><span class="kicker">DRAG TO ROTATE</span><div class="pv-spin">${frames.map(u=>`<img src="${esc(u)}" alt="" draggable="false">`).join('')}</div></section>`:''}`;
     const sp=card.querySelector('.pv-spin');if(sp)spin(sp);
     const sv=card.querySelector('.pv-spinvideo');if(sv)scrub(sv);
+    if(matchMedia('(hover: hover)').matches){
+      card.querySelectorAll('.pv-photo[data-i]').forEach(box=>{
+        const im=box.querySelector('img');if(!im)return;
+        box.addEventListener('mousemove',e=>{const r=box.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';im.style.transform='scale(1.9)';});
+        box.addEventListener('mouseleave',()=>{im.style.transform='';});
+      });
+    }
     const ph=card.querySelector('.pv-photos'),cnt=card.querySelector('.pv-count');
     if(ph&&cnt){
       const n=ph.children.length,step=()=>(ph.children[0].offsetWidth||ph.clientWidth)+(innerWidth>900?2:0);
@@ -100,6 +110,10 @@ window.openProductView=function(p){
     const t=e.target.closest('button');if(!t)return;
     if(t.dataset.color!==undefined){ci=+t.dataset.color;render();}
     else if(t.dataset.size!==undefined){size=t.dataset.size;render();}
+    else if(t.hasAttribute('data-share')){
+      const url=location.origin+location.pathname+'#product-'+encodeURIComponent(p.id);
+      (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{t.textContent='LINK COPIED ✓';},()=>{prompt('Copy this link:',url);});
+    }
     else if(t.hasAttribute('data-add')){
       if(sizes.length&&!size){alert('Please choose a size');return;}
       document.dispatchEvent(new CustomEvent('pv-add',{detail:{product:p,size,color:colors[ci].name}}));

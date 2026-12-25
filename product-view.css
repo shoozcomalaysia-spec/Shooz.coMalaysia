@@ -73,3 +73,7 @@
   .pv-photos{gap:0}
   .pv-photo{flex:0 0 100%;aspect-ratio:1/1;scroll-snap-align:center}
 }
+
+.pv-photo img{transition:transform .18s ease-out;will-change:transform}
+.pv-sizes button.out{color:#aaa;background:#f1f1f1;text-decoration:line-through;cursor:not-allowed}
+.pv-share{border:1px solid var(--line);background:transparent;padding:12px;font-size:10px;font-weight:800;letter-spacing:.08em}
