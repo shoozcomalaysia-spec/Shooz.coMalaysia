@@ -27,33 +27,36 @@ function spin(el){
   const end=()=>{x0=null;};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
+/* Видео вращения: крутится само, а при движении мыши кадры листаются вручную */
+function scrub(box){
+  const v=box.querySelector('video');if(!v)return;
+  v.muted=true;v.loop=true;v.playsInline=true;
+  const play=()=>v.play().catch(()=>{});
+  v.addEventListener('loadeddata',play);play();
+  let target=null,raf=0;
+  const apply=()=>{raf=0;if(target==null)return;
+    if(v.duration&&!v.seeking){v.currentTime=target;target=null;}else raf=requestAnimationFrame(apply);};
+  const at=e=>{const r=box.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));};
+  const move=e=>{v.pause();if(v.duration){target=at(e)*v.duration*0.999;if(!raf)raf=requestAnimationFrame(apply);}};
+  box.addEventListener('pointermove',move);
+  box.addEventListener('pointerdown',move);
+  ['pointerleave','pointerup','pointercancel'].forEach(ev=>box.addEventListener(ev,play));
+}
 window.openProductView=function(p){
   ensure();
   const colors=(Array.isArray(p.colors)&&p.colors.length)?p.colors:[{name:'',images:[p.image_url||p.image].filter(Boolean)}];
   const sizes=Array.isArray(p.sizes)?p.sizes:String(p.sizes||'').split(',').map(s=>s.trim()).filter(Boolean);
   const frames=Array.isArray(p.spin_images)?p.spin_images:[];
-  let ci=0,ai=0,size='';
+  let ci=0,size='';
   const card=root.querySelector('.pv-card');
-  function bindAngles(){
-    const imgs=colors[ci].images||[],angles=imgs.slice(1);
-    imgs.forEach(u=>{const im=new Image();im.src=u;});
-    const box=card.querySelector('.pv-angle');
-    if(!box||angles.length<2)return;
-    const set=k=>{
-      if(k===ai)return;ai=k;
-      const im=box.querySelector('img');if(im)im.src=angles[k];
-    };
-    box.addEventListener('pointermove',e=>{
-      const r=box.getBoundingClientRect();
-      set(Math.max(0,Math.min(angles.length-1,Math.floor((e.clientX-r.left)/r.width*angles.length))));
-    });
-  }
   function render(){
-    const c=colors[ci],imgs=c.images||[],angles=imgs.slice(1);
-    const photos=!imgs.length?'<div class="pv-photo"><div class="product-placeholder">👟</div></div>'
-      :`<div class="pv-photo"><img src="${esc(imgs[0])}" alt="${esc(p.name)}"></div>${angles.length?`<div class="pv-photo pv-angle"><img src="${esc(angles[ai]||angles[0])}" alt="${esc(p.name)}" draggable="false"></div>`:''}`;
+    const c=colors[ci],imgs=(c.images||[]).slice(0,6);
+    const photos=imgs.length?imgs.map(u=>`<div class="pv-photo"><img src="${esc(u)}" alt="${esc(p.name)}" draggable="false"></div>`).join(''):'<div class="pv-photo"><div class="product-placeholder">👟</div></div>';
+    const spinCell=c.spin_video?`<div class="pv-cell pv-spinvideo"><video src="${esc(c.spin_video)}" muted loop playsinline autoplay preload="auto"></video></div>`:'';
+    const linkCell=p.video_url?`<div class="pv-cell pv-linkvideo">${video(p.video_url)}</div>`:'';
+    const right=(spinCell||linkCell)?`<div class="pv-right">${spinCell}${linkCell}</div>`:'';
     card.innerHTML=`<button class="close-button pv-x" data-pv-close type="button" aria-label="Close">×</button>
-    <div class="pv-top"><div class="pv-photos ${angles.length?'two':'one'}">${photos}</div>
+    <div class="pv-top"><div class="pv-media ${right?'':'noright'}"><div class="pv-photos">${photos}</div>${right}</div>
     <div class="pv-info">
       <span class="kicker">${esc(p.category)}</span>
       ${p.badge?`<span class="pv-badge">${esc(p.badge)}</span>`:''}
@@ -64,14 +67,13 @@ window.openProductView=function(p){
       ${sizes.length?`<h4>Sizes</h4><div class="pv-sizes">${sizes.map(s=>`<button type="button" data-size="${esc(s)}" class="${s===size?'on':''}">${esc(s)}</button>`).join('')}</div>`:''}
       <button class="button button-dark full-button" data-add type="button">ADD TO BAG <span>+</span></button>
     </div></div>
-    ${p.video_url?`<section class="pv-video">${video(p.video_url)}</section>`:''}
     ${frames.length>1?`<section class="pv-spin-wrap"><span class="kicker">DRAG TO ROTATE</span><div class="pv-spin">${frames.map(u=>`<img src="${esc(u)}" alt="" draggable="false">`).join('')}</div></section>`:''}`;
     const sp=card.querySelector('.pv-spin');if(sp)spin(sp);
-    bindAngles();
+    const sv=card.querySelector('.pv-spinvideo');if(sv)scrub(sv);
   }
   card.onclick=e=>{
     const t=e.target.closest('button');if(!t)return;
-    if(t.dataset.color!==undefined){ci=+t.dataset.color;ai=0;render();}
+    if(t.dataset.color!==undefined){ci=+t.dataset.color;render();}
     else if(t.dataset.size!==undefined){size=t.dataset.size;render();}
     else if(t.hasAttribute('data-add')){
       if(sizes.length&&!size){alert('Please choose a size');return;}
