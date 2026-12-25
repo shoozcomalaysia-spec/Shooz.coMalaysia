@@ -1,6 +1,10 @@
 (function(){
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let root;
+let root,lb,lbList=[],lbI=0;
+function showLb(){lb.querySelector('img').src=lbList[lbI];const v=lbList.length>1?'visible':'hidden';lb.querySelector('.pv-lb-prev').style.visibility=v;lb.querySelector('.pv-lb-next').style.visibility=v;}
+function openLb(list,i){lbList=list;lbI=i;showLb();lb.classList.add('open');}
+function closeLb(){lb.classList.remove('open');}
+function stepLb(d){lbI=(lbI+d+lbList.length)%lbList.length;showLb();}
 function ensure(){
   if(root)return;
   root=document.createElement('div');
@@ -8,7 +12,16 @@ function ensure(){
   root.innerHTML='<div class="pv-card" role="dialog" aria-modal="true"></div>';
   document.body.appendChild(root);
   root.addEventListener('click',e=>{if(e.target===root||e.target.closest('[data-pv-close]'))close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  lb=document.createElement('div');lb.className='pv-lb';
+  lb.innerHTML='<button class="pv-lb-x" type="button" aria-label="Close">×</button><button class="pv-lb-prev" type="button" aria-label="Previous">‹</button><img alt="" draggable="false"><button class="pv-lb-next" type="button" aria-label="Next">›</button>';
+  document.body.appendChild(lb);
+  lb.addEventListener('click',e=>{if(e.target.closest('.pv-lb-x')||e.target===lb)closeLb();else if(e.target.closest('.pv-lb-prev'))stepLb(-1);else if(e.target.closest('.pv-lb-next'))stepLb(1);});
+  let sx=null;lb.addEventListener('pointerdown',e=>{sx=e.clientX;});
+  lb.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>50)stepLb(e.clientX<sx?1:-1);sx=null;});
+  document.addEventListener('keydown',e=>{
+    if(lb.classList.contains('open')){if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')stepLb(-1);else if(e.key==='ArrowRight')stepLb(1);return;}
+    if(e.key==='Escape')close();
+  });
 }
 function close(){if(root){root.classList.remove('open');root.querySelectorAll('video').forEach(v=>v.pause());}}
 function video(url){
@@ -51,12 +64,12 @@ window.openProductView=function(p){
   const card=root.querySelector('.pv-card');
   function render(){
     const c=colors[ci],imgs=(c.images||[]).slice(0,6);
-    const photos=imgs.length?imgs.map(u=>`<div class="pv-photo"><img src="${esc(u)}" alt="${esc(p.name)}" draggable="false"></div>`).join(''):'<div class="pv-photo"><div class="product-placeholder">👟</div></div>';
+    const photos=imgs.length?imgs.map((u,i)=>`<div class="pv-photo" data-i="${i}"><img src="${esc(u)}" alt="${esc(p.name)}" draggable="false"></div>`).join(''):'<div class="pv-photo"><div class="product-placeholder">👟</div></div>';
     const spinCell=c.spin_video?`<div class="pv-cell pv-spinvideo"><video src="${esc(c.spin_video)}" muted loop playsinline autoplay preload="auto"></video></div>`:'';
     const linkCell=p.video_url?`<div class="pv-cell pv-linkvideo">${video(p.video_url)}</div>`:'';
     const right=(spinCell||linkCell)?`<div class="pv-right">${spinCell}${linkCell}</div>`:'';
     card.innerHTML=`<button class="close-button pv-x" data-pv-close type="button" aria-label="Close">×</button>
-    <div class="pv-top"><div class="pv-media ${right?'':'noright'}"><div class="pv-photos">${photos}</div>${right}</div>
+    <div class="pv-top"><div class="pv-media ${right?'':'noright'}"><div class="pv-photos-wrap"><div class="pv-photos">${photos}</div>${imgs.length>1?'<button class="pv-arrow pv-prev" type="button" aria-label="Previous photo">‹</button><button class="pv-arrow pv-next" type="button" aria-label="Next photo">›</button><span class="pv-count"></span>':''}</div>${right}</div>
     <div class="pv-info">
       <span class="kicker">${esc(p.category)}</span>
       ${p.badge?`<span class="pv-badge">${esc(p.badge)}</span>`:''}
@@ -70,8 +83,20 @@ window.openProductView=function(p){
     ${frames.length>1?`<section class="pv-spin-wrap"><span class="kicker">DRAG TO ROTATE</span><div class="pv-spin">${frames.map(u=>`<img src="${esc(u)}" alt="" draggable="false">`).join('')}</div></section>`:''}`;
     const sp=card.querySelector('.pv-spin');if(sp)spin(sp);
     const sv=card.querySelector('.pv-spinvideo');if(sv)scrub(sv);
+    const ph=card.querySelector('.pv-photos'),cnt=card.querySelector('.pv-count');
+    if(ph&&cnt){
+      const n=ph.children.length,step=()=>(ph.children[0].offsetWidth||ph.clientWidth)+(innerWidth>900?2:0);
+      const vis=()=>Math.max(1,Math.round(ph.clientWidth/step()));
+      const upd=()=>{const i=Math.round(ph.scrollLeft/step()),v=vis();cnt.textContent=v>1?`${i+1}–${Math.min(n,i+v)} / ${n}`:`${i+1} / ${n}`;};
+      ph.addEventListener('scroll',upd,{passive:true});upd();
+      if(n<=vis()){card.querySelectorAll('.pv-arrow,.pv-count').forEach(x=>x.style.display='none');}
+      card.querySelector('.pv-prev').addEventListener('click',()=>ph.scrollBy({left:-step(),behavior:'smooth'}));
+      card.querySelector('.pv-next').addEventListener('click',()=>ph.scrollBy({left:step(),behavior:'smooth'}));
+    }
   }
   card.onclick=e=>{
+    const pho=e.target.closest('.pv-photo[data-i]');
+    if(pho&&!e.target.closest('button')){openLb((colors[ci].images||[]).slice(0,6),+pho.dataset.i);return;}
     const t=e.target.closest('button');if(!t)return;
     if(t.dataset.color!==undefined){ci=+t.dataset.color;render();}
     else if(t.dataset.size!==undefined){size=t.dataset.size;render();}
