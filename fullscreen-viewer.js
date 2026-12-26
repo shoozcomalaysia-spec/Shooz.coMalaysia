@@ -10,7 +10,9 @@
   .fv{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
     margin:0;padding:0;border:0;background:#fff;overflow:hidden}
   .fv[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-  .fv-main{width:100%;height:100%;object-fit:contain;min-height:0}
+  .fv-stage{overflow:hidden;min-height:0}
+  .fv-main{display:block;width:100%;height:100%;object-fit:contain;transition:transform .15s}
+  .fv-stage:hover .fv-main{cursor:zoom-in}
   .fv-thumbs{display:flex;gap:4px;padding:6px;overflow-x:auto;justify-content:safe center}
   .fv-thumbs button{flex:none;width:70px;height:74px;padding:0;background:none;border:0;
     border-bottom:4px solid transparent;cursor:pointer}
@@ -26,7 +28,7 @@
   const box = document.createElement('dialog');
   box.className = 'fv';
   box.setAttribute('aria-label', 'Product photos');
-  box.innerHTML = `<img class="fv-main" alt=""><div class="fv-thumbs"></div>
+  box.innerHTML = `<div class="fv-stage"><img class="fv-main" alt=""></div><div class="fv-thumbs"></div>
     <button class="fv-btn fv-close" aria-label="Close">×</button>
     <button class="fv-btn fv-prev" aria-label="Previous photo">←</button>
     <button class="fv-btn fv-next" aria-label="Next photo">→</button>`;
@@ -38,6 +40,7 @@
 
   function show(n) {
     i = (n + list.length) % list.length;
+    main.style.transform = '';
     main.src = list[i].src;
     main.alt = list[i].alt;
     [...thumbs.children].forEach((t, k) => t.setAttribute('aria-current', k === i));
@@ -71,6 +74,16 @@
     if (e.key === 'ArrowLeft') show(i - 1);
     if (e.key === 'ArrowRight') show(i + 1);
   });
+
+  // Mouse zoom: the photo follows the cursor. Change 2.2 to zoom more or less.
+  const stage = box.querySelector('.fv-stage');
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = stage.getBoundingClientRect();
+    main.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+    main.style.transform = 'scale(2.2)';
+  });
+  stage.addEventListener('pointerleave', () => { main.style.transform = ''; });
 
   let x = null;
   main.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
